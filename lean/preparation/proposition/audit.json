@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At m=1 each representation gives 1. The Lean extension to m=0 gives 0 and is excluded by the complement definition.",
+      "clause": "pyramidal-values",
+      "conclusion": "The natural-valued binomial expression gives exactly the pyramidal number prescribed on page 11.",
+      "definitions": "Expanding the two binomial coefficients gives m(m+1)((k−2)(m−1)+3)/6, the printed factored cubic.",
+      "dependencies": "Mathlib supplies Nat.choose, whose integer-valued binomial formulation represents the denominator six exactly.",
+      "hypotheses": "Conjecture 1 uses k at least nine, within the domain k at least three of the printed definition.",
+      "nonvacuity": "The first excluded positive value is 1 for every admissible k, so the image predicate has a concrete member.",
+      "quantifiers": "For each allowed k, the defining formula applies to every positive pyramidal index m.",
+      "scope_and_credit": "The pyramidal definition is from Chai Wah Wu, section 2.2.4, printed page 11. The same encoding appears in the fixed Trureturing declaration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is outside the ambient sequence. Since P_k(1)=1 and P_k(2)=k+1, the first admitted value is 2.",
+      "clause": "positive-complement",
+      "conclusion": "Nat.nth selects the increasing enumeration of this predicate, with index n−1 for the paper’s n-th term.",
+      "definitions": "A natural x is in the sequence exactly when x is positive and every positive-index pyramidal value differs from x.",
+      "dependencies": "The predicate uses the preceding binomial definition, and Mathlib Nat.nth supplies its increasing enumeration.",
+      "hypotheses": "The positivity guards implement both the ambient positive integers and the positive index range of the excluded image.",
+      "nonvacuity": "For k at least nine the successive pyramidal gaps grow, giving infinitely many positive complement elements and a genuine n-th term.",
+      "quantifiers": "For each fixed k, the membership test quantifies over every natural m with 0 < m.",
+      "scope_and_credit": "The ambient convention is in section 1 on page 2, and the specialization to pyramidal numbers is in section 2.2.4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If 6n is smaller than k−2, h equals zero. At an exact cube of the quotient the floor retains the integer root.",
+      "clause": "root-index",
+      "conclusion": "This yields exactly the integer h obtained by taking the floor of the real cube root in Equation (6).",
+      "definitions": "Nat.floor is applied to the real quotient of 6n by k−2 raised to the real inverse of 3.",
+      "dependencies": "The target uses Mathlib real powers and Nat.floor. Both numerator and denominator are cast before division.",
+      "hypotheses": "The lower bounds on k and n make the denominator and radicand positive throughout the target’s domain.",
+      "nonvacuity": "The admissible pair k=9,n=1 yields h=0. The pair k=9,n=2 yields h=1.",
+      "quantifiers": "The root index is a deterministic function of each admissible pair k,n in the outer universal statement.",
+      "scope_and_credit": "Wu uses this root in the display on page 11. The fixed Trureturing statement exposes the same real floor.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At h=0 one has U=6 and L=0. At h=1 one has L=0 and U=6k.",
+      "clause": "thresholds",
+      "conclusion": "The Lean definitions supply the identical upper and lower test values from Wu’s Equation (6).",
+      "definitions": "The coefficients of U are k−2, 3(k−1), 2k−1 and 6. The factors of L are h, h−1 and h(k−2)+k+1.",
+      "dependencies": "These are natural polynomial operations on the common root index. Both comparisons use exactly 6n.",
+      "hypotheses": "The bound on k makes the coefficient subtractions exact in Nat. At h=0 the factor h forces L=0 with either arithmetic convention.",
+      "nonvacuity": "For k=9 and h=4 the tests have the distinct values U=906 and L=456 within the admissible parameter range.",
+      "quantifiers": "Both threshold polynomials depend on k and the single root index h computed at each n.",
+      "scope_and_credit": "The symbols U and L abbreviate the two polynomials printed in Wu’s Equation (6), page 11.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality at U selects the upper output and equality at L selects the lower output. When h=0 or h=1 the lower test fails because L=0 and n≥1.",
+      "clause": "piecewise-equality",
+      "conclusion": "The conclusion is equality with the selected value of Equation (6), with both printed threshold inclusions preserved.",
+      "definitions": "The consecutive if tests map some true, some false and none to n+h+1, n+h−1 and n+h in that order.",
+      "dependencies": "The branch selector depends on the two threshold definitions, and the evaluator implements the three printed integer adjustments.",
+      "hypotheses": "The first test is U≤6n and the second is 6n≤L after failure of the first. The printed tests are disjoint because U−L=3(k−2)h²+3kh+6.",
+      "nonvacuity": "For k=9, n=9 reaches the upper equality, n=76 reaches the lower equality, and n=2 takes the middle branch.",
+      "quantifiers": "Every admissible k,n gets exactly one branch value determined by the shared floor index h.",
+      "scope_and_credit": "Equation (6) is Wu’s published formula on page 11. The fixed Trureturing theorem proves the equality for the entire Conjecture 1 range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower endpoints k=9 and n=1 are included. For n=1 the Lean rank is zero.",
+      "clause": "universality-and-rank",
+      "conclusion": "The universal equality identifies the actual n-th member with Equation (6) for the entire conjectured range.",
+      "definitions": "Nat.nth on the positive complement uses the zero-based index n−1 for the paper’s one-based rank.",
+      "dependencies": "The equality uses the independent positive complement predicate and the floor, thresholds and branch evaluation defined above.",
+      "hypotheses": "The lower bounds translate the source range and positive-index convention exactly. In particular n starts at one for every k.",
+      "nonvacuity": "At k=9 and n=1 the first positive complement element is 2, and the upper branch yields 2.",
+      "quantifiers": "The outer quantifiers range over every natural k and n, subject to k≥9 and n≥1 respectively.",
+      "scope_and_credit": "Wu poses Conjecture 1 on page 12. The fixed Trureturing declaration supplies the subsequent proof, and Conjecture 2 on page 18 has its own scope.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "92dc01fb07876e2233dd4851ced59fa328729c8ac463fca0bce3885d2bd492b0",
+  "repository": "lean4human/L4H-20261210-153728-5CB0-wu-pyramidal-complement-conjecture-one",
+  "reviewer_operation": "site-review-ffBLueOZSDk1ObAlX3pQ5RdNpo-XBVKIT-2xHykGc6g",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Conjecture 1 on printed page 12 incorporates Equation (6) from page 11 for every k at least nine. Page 2 gives the positive indexing convention. The frozen README and Target preserve the pyramidal cubic, the positive complement, its one-based rank, the real cube-root floor, both threshold polynomials, the inclusive comparisons and all three output values. The full target covers every positive n. Theorem 9 covers smaller k, and the pre-conjecture paragraph records eventual validity of the formula. Trureturing’s fixed wu_conjecture_one proves the whole frozen proposition and the saved publication credits it as a prior solution.",
+  "source_digest": "ba313b6727bec9b3f60e46114518ccda99b5261430e83221af77137d7628befa",
+  "target_id": "proposition"
+}
