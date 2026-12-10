@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-153728-5CB0-wu-pyramidal-complement-conjecture-one",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For positive integers $m$, define the $m$-th $k$-gonal pyramidal number by\n$$P_k(m)=\\frac{m(m+1)\\bigl(m(k-2)-(k-5)\\bigr)}{6}.$$\nLet $a_k(n)$ be the $n$-th term of the increasing sequence of positive integers that are outside $\\{P_k(m):m\\ge 1\\}$. Set $h=\\left\\lfloor\\sqrt[3]{\\frac{6n}{k-2}}\\right\\rfloor$ and\n$$U=(k-2)h^3+3(k-1)h^2+(2k-1)h+6,\\qquad L=h(h-1)\\bigl(h(k-2)+k+1\\bigr).$$\nWu’s Conjecture 1 asserts that for every integer $k\\ge 9$ and every integer $n\\ge 1$, Equation (6) gives\n$$\na_k(n)=\n\\begin{cases}\nn+h+1 & \\text{if } U\\le 6n,\\\\\nn+h-1 & \\text{if } 6n<U \\text{ and } 6n\\le L,\\\\\nn+h & \\text{otherwise.}\n\\end{cases}\n$$",
+          "title": "Wu’s Conjecture 1 on the complementary sequence of polygonal pyramidal numbers",
+          "value": "The formula gives the exact rank-to-value map for the complement of the polygonal pyramidal numbers over the conjectured range. It computes each term with a floored cube root and two integer threshold tests."
+        },
+        "zh": {
+          "statement": "对每个正整数 $m$，第 $m$ 个 $k$ 边形锥数定义为\n$$P_k(m)=\\frac{m(m+1)\\bigl(m(k-2)-(k-5)\\bigr)}{6}.$$\n把集合 $\\{P_k(m):m\\ge 1\\}$ 之外的正整数按递增顺序排列，记第 $n$ 项为 $a_k(n)$。令 $h=\\left\\lfloor\\sqrt[3]{\\frac{6n}{k-2}}\\right\\rfloor$，并设\n$$U=(k-2)h^3+3(k-1)h^2+(2k-1)h+6,\\qquad L=h(h-1)\\bigl(h(k-2)+k+1\\bigr).$$\n吴氏猜想一断言，对任意整数 $k\\ge 9$ 和 $n\\ge 1$，公式 (6) 给出\n$$\na_k(n)=\n\\begin{cases}\nn+h+1 & U\\le 6n,\\\\\nn+h-1 & 6n<U \\text{ 且 } 6n\\le L,\\\\\nn+h & \\text{其余情形。}\n\\end{cases}\n$$",
+          "title": "吴氏多边形锥数补序列猜想一",
+          "value": "该公式给出猜想所涉参数范围内多边形锥数补序列的精确通项。每项可通过一次立方根向下取整及两次整数阈值比较求得。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Chai Wah Wu"
+        ],
+        "locator": "§2.2.4, Conjecture 1 (p. 12) and Equation (6) (p. 11), in Chai Wah Wu, Algorithms for Complementary Sequences, INTEGERS 25 (2025), A95. DOI 10.5281/zenodo.17535229.",
+        "path": "README.md",
+        "prior_credit": "Chai Wah Wu posed Conjecture 1 in the 2025 paper. The cited Trureturing Lean declaration proves the full conjecture.",
+        "revision": "cdda4fcc5de0bec39f8b4e6bed3d56f1d7994a86",
+        "sha256": "ba313b6727bec9b3f60e46114518ccda99b5261430e83221af77137d7628befa"
+      },
+      "state": "preparing",
+      "target_digest": "dc59e74b106a2db042b66492f1bbfd9483b075b1a173c940be5b95a8a60837d7"
+    }
+  }
 }
