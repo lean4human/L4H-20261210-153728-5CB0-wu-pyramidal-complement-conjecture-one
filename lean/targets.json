@@ -24,6 +24,30 @@
           "value": "该公式给出猜想所涉参数范围内多边形锥数补序列的精确通项。每项可通过一次立方根向下取整及两次整数阈值比较求得。"
         }
       },
+      "review": {
+        "boundary_cases": "The target includes k=9 and n=1, admits h=0 and h=1, and retains equality at both thresholds. At h=0 the factor h makes L zero despite the natural subtraction.",
+        "correspondence": {
+          "conclusion": "The n-th term of the positive complement equals the piecewise value in Equation (6), including both threshold equalities.",
+          "correspondence": "The left side uses Nat.nth at n−1. The right side uses Nat.floor after real division and real exponentiation, followed by the ordered inclusive threshold tests.",
+          "definitions": "The page 11 polynomial is encoded by binomial coefficients. Positive complement membership excludes precisely its positive-index image. The real cube-root floor and both threshold polynomials occur in Lean.",
+          "hypotheses": "Every integer k at least nine and every integer n at least one are represented by the two guarded natural quantifiers. The excluded image ranges over positive integer m.",
+          "reviewer": "site-review-ffBLueOZSDk1ObAlX3pQ5RdNpo-XBVKIT-2xHykGc6g",
+          "scope": "The full Conjecture 1 in section 2.2.4 is the target. The paper supplies neighboring smaller-k and eventual results. Conjecture 2 on page 18 concerns iteration complexity.",
+          "source_statement": "Wu’s Conjecture 1 on page 12 asserts that Equation (6) on page 11 gives the n-th non-k-gonal-pyramidal number for k at least nine."
+        },
+        "dependencies": "Mathlib supplies natural binomial coefficients, Nat.nth, real powers and Nat.floor. The target independently defines the sequence and the formula. The proof cites the matching fixed Trureturing theorem.",
+        "domains": "Lean uses Nat for k, n, m and complementary values, with the positive domain conditions retained. Only the quantity under the cube root is evaluated in Real before flooring.",
+        "evidence": {
+          "audit_sha256": "d0fc9ee1f83d2d05ced061f2da98aecbbb1fdd808ec2a76ab3b1ab231c74cbdd",
+          "owner_pull_request": 1,
+          "proposal_sha256": "92dc01fb07876e2233dd4851ced59fa328729c8ac463fca0bce3885d2bd492b0"
+        },
+        "nonvacuity": "For example k=9,n=1 satisfies the hypotheses and the first positive complement value is 2. Increasing gaps between successive pyramidal values give an infinite positive complement.",
+        "preparer": "site-publication-cdda4fcc5de0bec39f8b4e6bed3d56f1d7994a86",
+        "reviewer": "site-review-ffBLueOZSDk1ObAlX3pQ5RdNpo-XBVKIT-2xHykGc6g",
+        "source_sha256": "ba313b6727bec9b3f60e46114518ccda99b5261430e83221af77137d7628befa",
+        "target_digest": "dc59e74b106a2db042b66492f1bbfd9483b075b1a173c940be5b95a8a60837d7"
+      },
       "source": {
         "authors": [
           "Chai Wah Wu"
@@ -34,7 +58,7 @@
         "revision": "cdda4fcc5de0bec39f8b4e6bed3d56f1d7994a86",
         "sha256": "ba313b6727bec9b3f60e46114518ccda99b5261430e83221af77137d7628befa"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "dc59e74b106a2db042b66492f1bbfd9483b075b1a173c940be5b95a8a60837d7"
     }
   }
