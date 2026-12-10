@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For positive integers $m$, define the $m$-th $k$-gonal pyramidal number by\n$$P_k(m)=\\frac{m(m+1)\\bigl(m(k-2)-(k-5)\\bigr)}{6}.$$",
+      "id": "pyramidal-values",
+      "lean_fragment": "private def wuPyramidal (k m : Nat) : Nat :=\n  (k - 2) * Nat.choose (m + 1) 3 + Nat.choose (m + 1) 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $a_k(n)$ be the $n$-th term of the increasing sequence of positive integers that are outside $\\{P_k(m):m\\ge 1\\}$.",
+      "id": "positive-complement",
+      "lean_fragment": "private def wuPyramidalComplement (k x : Nat) : Prop :=\n  0 < x ∧ ∀ m, 0 < m → wuPyramidal k m ≠ x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $h=\\left\\lfloor\\sqrt[3]{\\frac{6n}{k-2}}\\right\\rfloor$",
+      "id": "root-index",
+      "lean_fragment": "let h := Nat.floor\n        ((((6 * n : Nat) : Real) / ((k - 2 : Nat) : Real)) ^ ((3 : Real)⁻¹))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$U=(k-2)h^3+3(k-1)h^2+(2k-1)h+6,\\qquad L=h(h-1)\\bigl(h(k-2)+k+1\\bigr).$$",
+      "id": "thresholds",
+      "lean_fragment": "private def wuPyramidalUpperThreshold (k h : Nat) : Nat :=\n  (k - 2) * h ^ 3 + 3 * (k - 1) * h ^ 2 + (2 * k - 1) * h + 6\n\nprivate def wuPyramidalLowerThreshold (k h : Nat) : Nat :=\n  h * (h - 1) * (h * (k - 2) + k + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Wu’s Conjecture 1 asserts that for every integer $k\\ge 9$ and every integer $n\\ge 1$, Equation (6) gives\n$$\na_k(n)=\n\\begin{cases}\nn+h+1 & \\text{if } U\\le 6n,\\\\\nn+h-1 & \\text{if } 6n<U \\text{ and } 6n\\le L,\\\\\nn+h & \\text{otherwise.}\n\\end{cases}\n$$",
+      "id": "piecewise-equality",
+      "lean_fragment": "private def wuPyramidalBranch (upper lower middle : Option Bool) (k n h : Nat) : Option Bool :=\n  if wuPyramidalUpperThreshold k h ≤ 6 * n then upper\n  else if 6 * n ≤ wuPyramidalLowerThreshold k h then lower\n  else middle\n\nprivate def wuPyramidalEvaluate (branch : Option Bool) (n h : Nat) : Nat :=\n  match branch with\n  | some true => n + h + 1\n  | some false => n + h - 1\n  | none => n + h\n\ndef wishpool_target_prop : Prop :=\n  ∀ (k n : Nat), 9 ≤ k → 1 ≤ n →\n    Nat.nth (wuPyramidalComplement k) (n - 1) =\n      let h := Nat.floor\n        ((((6 * n : Nat) : Real) / ((k - 2 : Nat) : Real)) ^ ((3 : Real)⁻¹))\n      wuPyramidalEvaluate (wuPyramidalBranch (some true) (some false) none k n h) n h",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Wu’s Conjecture 1 asserts that for every integer $k\\ge 9$ and every integer $n\\ge 1$, Equation (6) gives",
+      "id": "universality-and-rank",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (k n : Nat), 9 ≤ k → 1 ≤ n →\n    Nat.nth (wuPyramidalComplement k) (n - 1) =",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-cdda4fcc5de0bec39f8b4e6bed3d56f1d7994a86",
+  "reading": {
+    "en": {
+      "contribution": "The statement records the equality between that independently defined sequence term and the three-branch formula for every integer k at least nine and every positive n.",
+      "credit": "Chai Wah Wu posed Conjecture 1 in the 2025 paper. Trureturing’s fixed Lean declaration proves the full conjecture and is recorded as a prior solution.",
+      "motivation": "Equation (6) computes the exact n-th positive integer outside the k-gonal pyramidal numbers using a floored cube root and two threshold comparisons.",
+      "statement": "For positive integers $m$, define the $m$-th $k$-gonal pyramidal number by\n$$P_k(m)=\\frac{m(m+1)\\bigl(m(k-2)-(k-5)\\bigr)}{6}.$$\nLet $a_k(n)$ be the $n$-th term of the increasing sequence of positive integers that are outside $\\{P_k(m):m\\ge 1\\}$. Set $h=\\left\\lfloor\\sqrt[3]{\\frac{6n}{k-2}}\\right\\rfloor$ and\n$$U=(k-2)h^3+3(k-1)h^2+(2k-1)h+6,\\qquad L=h(h-1)\\bigl(h(k-2)+k+1\\bigr).$$\nWu’s Conjecture 1 asserts that for every integer $k\\ge 9$ and every integer $n\\ge 1$, Equation (6) gives\n$$\na_k(n)=\n\\begin{cases}\nn+h+1 & \\text{if } U\\le 6n,\\\\\nn+h-1 & \\text{if } 6n<U \\text{ and } 6n\\le L,\\\\\nn+h & \\text{otherwise.}\n\\end{cases}\n$$",
+      "title": "Wu’s Conjecture 1 on the complementary sequence of polygonal pyramidal numbers"
+    },
+    "zh": {
+      "contribution": "本题刻画任意至少为九的整数边数与任意正整数项号下，补序列实际项与三分支公式的相等关系。",
+      "credit": "Chai Wah Wu 于 2025 年提出猜想 1。Trureturing 的固定 Lean 声明证明了完整猜想，并已作为既有解答登记。",
+      "motivation": "公式 (6) 只需一次立方根向下取整和两次阈值比较，便可精确计算多边形锥数补序列的第 n 项。",
+      "statement": "对每个正整数 $m$，第 $m$ 个 $k$ 边形锥数定义为\n$$P_k(m)=\\frac{m(m+1)\\bigl(m(k-2)-(k-5)\\bigr)}{6}.$$\n把集合 $\\{P_k(m):m\\ge 1\\}$ 之外的正整数按递增顺序排列，记第 $n$ 项为 $a_k(n)$。令 $h=\\left\\lfloor\\sqrt[3]{\\frac{6n}{k-2}}\\right\\rfloor$，并设\n$$U=(k-2)h^3+3(k-1)h^2+(2k-1)h+6,\\qquad L=h(h-1)\\bigl(h(k-2)+k+1\\bigr).$$\n吴氏猜想一断言，对任意整数 $k\\ge 9$ 和 $n\\ge 1$，公式 (6) 给出\n$$\na_k(n)=\n\\begin{cases}\nn+h+1 & U\\le 6n,\\\\\nn+h-1 & 6n<U \\text{ 且 } 6n\\le L,\\\\\nn+h & \\text{其余情形。}\n\\end{cases}\n$$",
+      "title": "吴氏多边形锥数补序列猜想一"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-153728-5CB0-wu-pyramidal-complement-conjecture-one",
+  "review_scope": {
+    "boundary_cases": "The target includes k=9 and n=1, admits h=0 and h=1, and retains equality at both thresholds. At h=0 the factor h makes L zero despite the natural subtraction.",
+    "correspondence": {
+      "conclusion": "The n-th term of the positive complement equals the piecewise value in Equation (6), including both threshold equalities.",
+      "correspondence": "The left side uses Nat.nth at n−1. The right side uses Nat.floor after real division and real exponentiation, followed by the ordered inclusive threshold tests.",
+      "definitions": "The page 11 polynomial is encoded by binomial coefficients. Positive complement membership excludes precisely its positive-index image. The real cube-root floor and both threshold polynomials occur in Lean.",
+      "hypotheses": "Every integer k at least nine and every integer n at least one are represented by the two guarded natural quantifiers. The excluded image ranges over positive integer m.",
+      "reviewer": "site-review-ffBLueOZSDk1ObAlX3pQ5RdNpo-XBVKIT-2xHykGc6g",
+      "scope": "The full Conjecture 1 in section 2.2.4 is the target. The paper supplies neighboring smaller-k and eventual results. Conjecture 2 on page 18 concerns iteration complexity.",
+      "source_statement": "Wu’s Conjecture 1 on page 12 asserts that Equation (6) on page 11 gives the n-th non-k-gonal-pyramidal number for k at least nine."
+    },
+    "dependencies": "Mathlib supplies natural binomial coefficients, Nat.nth, real powers and Nat.floor. The target independently defines the sequence and the formula. The proof cites the matching fixed Trureturing theorem.",
+    "domains": "Lean uses Nat for k, n, m and complementary values, with the positive domain conditions retained. Only the quantity under the cube root is evaluated in Real before flooring.",
+    "nonvacuity": "For example k=9,n=1 satisfies the hypotheses and the first positive complement value is 2. Increasing gaps between successive pyramidal values give an infinite positive complement.",
+    "preparer": "site-publication-cdda4fcc5de0bec39f8b4e6bed3d56f1d7994a86",
+    "reviewer": "site-review-ffBLueOZSDk1ObAlX3pQ5RdNpo-XBVKIT-2xHykGc6g",
+    "source_sha256": "ba313b6727bec9b3f60e46114518ccda99b5261430e83221af77137d7628befa",
+    "target_digest": "dc59e74b106a2db042b66492f1bbfd9483b075b1a173c940be5b95a8a60837d7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Chai Wah Wu"
+    ],
+    "locator": "§2.2.4, Conjecture 1 (p. 12) and Equation (6) (p. 11), in Chai Wah Wu, Algorithms for Complementary Sequences, INTEGERS 25 (2025), A95. DOI 10.5281/zenodo.17535229.",
+    "path": "README.md",
+    "prior_credit": "Chai Wah Wu posed Conjecture 1 in the 2025 paper. The cited Trureturing Lean declaration proves the full conjecture.",
+    "revision": "cdda4fcc5de0bec39f8b4e6bed3d56f1d7994a86",
+    "sha256": "ba313b6727bec9b3f60e46114518ccda99b5261430e83221af77137d7628befa"
+  },
+  "source_digest": "ba313b6727bec9b3f60e46114518ccda99b5261430e83221af77137d7628befa",
+  "sources": {
+    "README.md": {
+      "sha256": "ba313b6727bec9b3f60e46114518ccda99b5261430e83221af77137d7628befa"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecialFunctions.Pow.Real\nimport Mathlib.Algebra.Order.Floor.Semiring\nimport Mathlib.Data.Nat.Choose.Basic\nimport Mathlib.Data.Nat.Nth\n\nprivate def wuPyramidal (k m : Nat) : Nat :=\n  (k - 2) * Nat.choose (m + 1) 3 + Nat.choose (m + 1) 2\n\nprivate def wuPyramidalComplement (k x : Nat) : Prop :=\n  0 < x ∧ ∀ m, 0 < m → wuPyramidal k m ≠ x\n\nprivate def wuPyramidalUpperThreshold (k h : Nat) : Nat :=\n  (k - 2) * h ^ 3 + 3 * (k - 1) * h ^ 2 + (2 * k - 1) * h + 6\n\nprivate def wuPyramidalLowerThreshold (k h : Nat) : Nat :=\n  h * (h - 1) * (h * (k - 2) + k + 1)\n\nprivate def wuPyramidalBranch (upper lower middle : Option Bool) (k n h : Nat) : Option Bool :=\n  if wuPyramidalUpperThreshold k h ≤ 6 * n then upper\n  else if 6 * n ≤ wuPyramidalLowerThreshold k h then lower\n  else middle\n\nprivate def wuPyramidalEvaluate (branch : Option Bool) (n h : Nat) : Nat :=\n  match branch with\n  | some true => n + h + 1\n  | some false => n + h - 1\n  | none => n + h\n\ndef wishpool_target_prop : Prop :=\n  ∀ (k n : Nat), 9 ≤ k → 1 ≤ n →\n    Nat.nth (wuPyramidalComplement k) (n - 1) =\n      let h := Nat.floor\n        ((((6 * n : Nat) : Real) / ((k - 2 : Nat) : Real)) ^ ((3 : Real)⁻¹))\n      wuPyramidalEvaluate (wuPyramidalBranch (some true) (some false) none k n h) n h\n",
+    "state": "preparing",
+    "target_digest": "dc59e74b106a2db042b66492f1bbfd9483b075b1a173c940be5b95a8a60837d7"
+  },
+  "target_id": "proposition"
+}
